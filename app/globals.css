@@ -172,6 +172,13 @@ p { margin: 0.5rem 0; }
 .form textarea { font-family: var(--mono); font-size: 0.9rem; line-height: 1.5; min-height: 24rem; resize: vertical; }
 .form textarea.short { min-height: 7rem; font-family: var(--font-body); }
 .form input[type="color"] { width: 3rem; height: 2.2rem; padding: 0.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--page); }
+.pw-wrap { position: relative; display: block; }
+.form .pw-wrap input { padding-right: 2.6rem; }
+.pw-eye {
+  position: absolute; top: 0; right: 0; height: 100%; width: 2.5rem; display: grid; place-items: center;
+  background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); border-radius: var(--radius);
+}
+.pw-eye:hover { color: var(--text); }
 .form .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
 .form .check { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; }
 .form fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem 1rem 1rem; margin: 0; display: grid; gap: 0.9rem; }

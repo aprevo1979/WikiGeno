@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { askClaude, ClaudeError, claudeConfigured } from "@/lib/claude";
 import { normalizeSettings } from "@/lib/design";
-import { supabaseConfigured } from "@/lib/site";
+import { SITE, supabaseConfigured } from "@/lib/site";
 import { slugify } from "@/lib/slug";
 import { adminClient, adminConfigured, adminExists } from "@/lib/supabase/admin";
 import { currentEditor, serverClient } from "@/lib/supabase/server";
@@ -17,6 +17,9 @@ import {
   assistSystemPrompt,
   importSystemPrompt,
   parseImportResult,
+  parseTaskResult,
+  taskSystemPrompt,
+  type ImportResult,
   type AssistTask,
   type ImportMode,
 } from "./prompts";
@@ -98,6 +101,27 @@ export async function setupAdmin(form: FormData) {
     to(path, "fehler", `Das Profil konnte nicht angelegt werden: ${profileError.message}`);
   }
   to("/content/login", "ok", "Administratorkonto angelegt. Bitte jetzt anmelden.");
+}
+
+/**
+ * Schickt einen Link zum Zurücksetzen des Passworts. Die Antwort ist immer
+ * dieselbe, damit sich nicht herausfinden lässt, welche Adressen ein Konto haben.
+ */
+export async function requestPasswordReset(form: FormData) {
+  const path = "/content/passwort-vergessen";
+  if (!supabaseConfigured) to(path, "fehler", "Die Datenbank ist noch nicht verbunden.");
+  const email = field(form, "email").toLowerCase();
+  if (!email) to(path, "fehler", "Bitte die E-Mail-Adresse angeben.");
+
+  const supabase = await serverClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${SITE.url}/content/bestaetigen`,
+  });
+  // Zu viele Anfragen meldet der Dienst unabhängig davon, ob es das Konto gibt.
+  if (error?.status === 429) to(path, "fehler", "Zu viele Anfragen. Bitte in einer Stunde erneut versuchen.");
+  if (error) console.error("Passwort-Link nicht versendet:", error.message);
+
+  to(path, "ok", "Falls es zu dieser Adresse ein Konto gibt, ist eine E-Mail mit einem Link unterwegs. Der Link gilt eine Stunde und muss in diesem Browser geöffnet werden.");
 }
 
 export async function changeOwnPassword(form: FormData) {
@@ -383,6 +407,40 @@ async function freeSlug(title: string): Promise<string> {
   }
 }
 
+type ClaudeContext = Awaited<ReturnType<typeof claudeContext>>;
+
+/** Speichert ein Ergebnis von Claude als Entwurf. Veröffentlicht wird nie automatisch. */
+async function saveDraft(result: ImportResult, context: ClaudeContext, job: string, user: string, fallbackCategory?: string) {
+  const category =
+    context.categories.find((c) => c.slug === result.categorySlug) ??
+    context.categories.find((c) => c.slug === fallbackCategory);
+  const { data, error } = await adminClient()
+    .from("articles")
+    .insert({
+      title: result.title,
+      slug: await freeSlug(result.title),
+      summary: result.summary,
+      content: result.content,
+      category_id: category?.id ?? null,
+      status: "draft",
+      updated_by: user,
+      import_id: job,
+    })
+    .select("id")
+    .single();
+  if (error) throw new Error(`Der Entwurf konnte nicht gespeichert werden: ${error.message}`);
+  return data.id as string;
+}
+
+/** Prüft eine hochgeladene Datei und liefert sie Base64-kodiert, oder null, wenn keine gewählt ist. */
+async function readPdf(file: FormDataEntryValue | null, back: string): Promise<{ name: string; base64: string } | null> {
+  if (!(file instanceof File) || file.size === 0) return null;
+  if (file.size > MAX_PDF_BYTES) to(back, "fehler", "Das PDF ist größer als 20 MB. Bitte teilen.");
+  const bytes = Buffer.from(await file.arrayBuffer());
+  if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") to(back, "fehler", "Die Datei ist kein PDF.");
+  return { name: file.name.slice(0, 200), base64: bytes.toString("base64") };
+}
+
 /**
  * Nimmt ein PDF oder einen Text entgegen und lässt Claude daraus im Hintergrund
  * einen Artikelentwurf erstellen. Der Entwurf wird nie automatisch veröffentlicht.
@@ -394,25 +452,13 @@ export async function startImport(form: FormData) {
 
   const mode: ImportMode = field(form, "mode") in IMPORT_MODES ? (field(form, "mode") as ImportMode) : "transcribe";
   const hint = field(form, "hint").slice(0, 1000);
-  const file = form.get("file");
   const pasted = String(form.get("text") ?? "").trim();
 
-  let kind: "pdf" | "text";
-  let sourceName: string;
-  let pdfBase64 = "";
-  if (file instanceof File && file.size > 0) {
-    if (file.size > MAX_PDF_BYTES) to(IMPORT, "fehler", "Das PDF ist größer als 20 MB. Bitte teilen.");
-    const bytes = Buffer.from(await file.arrayBuffer());
-    if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") to(IMPORT, "fehler", "Die Datei ist kein PDF.");
-    kind = "pdf";
-    sourceName = file.name.slice(0, 200);
-    pdfBase64 = bytes.toString("base64");
-  } else if (pasted) {
-    kind = "text";
-    sourceName = field(form, "source") || "Eingefügter Text";
-  } else {
-    to(IMPORT, "fehler", "Bitte ein PDF auswählen oder einen Text einfügen.");
-  }
+  const pdf = await readPdf(form.get("file"), IMPORT);
+  if (!pdf && !pasted) to(IMPORT, "fehler", "Bitte ein PDF auswählen oder einen Text einfügen.");
+  const kind = pdf ? "pdf" : "text";
+  const sourceName = pdf ? pdf.name : field(form, "source") || "Eingefügter Text";
+  const pdfBase64 = pdf?.base64 ?? "";
 
   const admin = adminClient();
   const { data: job, error } = await admin
@@ -446,24 +492,14 @@ export async function startImport(form: FormData) {
       });
 
       const result = parseImportResult(text, sourceName.replace(/\.pdf$/i, ""));
-      const category =
-        context.categories.find((c) => c.slug === result.categorySlug) ??
-        (mode === "transcribe" ? context.categories.find((c) => c.slug === "gesetze-und-texte") : undefined);
-      const { data: article, error: insertError } = await admin
-        .from("articles")
-        .insert({
-          title: result.title,
-          slug: await freeSlug(result.title),
-          summary: result.summary,
-          content: result.content,
-          category_id: category?.id ?? null,
-          status: "draft",
-          updated_by: user.id,
-        })
-        .select("id")
-        .single();
-      if (insertError) throw new Error(`Der Entwurf konnte nicht gespeichert werden: ${insertError.message}`);
-      await finish({ status: "done", article_id: article.id });
+      const articleId = await saveDraft(
+        result,
+        context,
+        job.id,
+        user.id,
+        mode === "transcribe" ? "gesetze-und-texte" : undefined,
+      );
+      await finish({ status: "done", article_id: articleId });
     } catch (error) {
       if (!(error instanceof ClaudeError)) console.error("Import fehlgeschlagen:", error);
       await finish({ status: "error", note: error instanceof Error ? error.message.slice(0, 500) : "Unbekannter Fehler" });
@@ -471,6 +507,88 @@ export async function startImport(form: FormData) {
   });
 
   to(IMPORT, "ok", "Import gestartet. Der Entwurf erscheint unten, sobald Claude fertig ist.");
+}
+
+const TASKS = "/content/auftraege";
+
+/**
+ * Nimmt einen frei formulierten Auftrag entgegen. Claude recherchiert im
+ * Hintergrund und legt das Ergebnis als Entwürfe in der Datenbank ab.
+ */
+export async function startTask(form: FormData) {
+  const { user } = await requireEditor();
+  if (!adminConfigured) to(TASKS, "fehler", "SUPABASE_SECRET_KEY fehlt auf dem Server.");
+  if (!claudeConfigured) to(TASKS, "fehler", "ANTHROPIC_API_KEY fehlt auf dem Server.");
+
+  const instruction = field(form, "instruction").slice(0, 4000);
+  if (instruction.length < 15) to(TASKS, "fehler", "Bitte den Auftrag in ein, zwei Sätzen beschreiben.");
+  const webSearch = form.get("web") === "on";
+  const pasted = String(form.get("text") ?? "").trim();
+  const pdf = await readPdf(form.get("file"), TASKS);
+  if (!webSearch && !pdf && !pasted) {
+    to(TASKS, "fehler", "Ohne Internetrecherche braucht der Auftrag ein PDF oder einen eingefügten Text als Material.");
+  }
+
+  const admin = adminClient();
+  const { data: job, error } = await admin
+    .from("imports")
+    .insert({
+      kind: "task",
+      mode: "task",
+      source_name: pdf?.name ?? (pasted ? "Eingefügter Text" : webSearch ? "Internetrecherche" : ""),
+      instruction,
+      created_by: user.id,
+    })
+    .select("id")
+    .single();
+  if (error) to(TASKS, "fehler", `Der Auftrag konnte nicht gestartet werden: ${error.message}`);
+
+  after(async () => {
+    const finish = (values: Record<string, unknown>) =>
+      admin
+        .from("imports")
+        .update({ ...values, finished_at: new Date().toISOString() })
+        .eq("id", job.id);
+    try {
+      const context = await claudeContext();
+      const text = await askClaude({
+        system: taskSystemPrompt(context, webSearch),
+        effort: "high",
+        webSearch,
+        content: [
+          ...(pdf
+            ? [
+                {
+                  type: "document" as const,
+                  source: { type: "base64" as const, media_type: "application/pdf" as const, data: pdf.base64 },
+                },
+              ]
+            : []),
+          {
+            type: "text" as const,
+            text: `Auftrag der Redaktion: ${instruction}${pasted ? `\n\n<material>\n${pasted}\n</material>` : ""}`,
+          },
+        ],
+      });
+
+      const result = parseTaskResult(text);
+      let firstId: string | null = null;
+      for (const article of result.articles) {
+        const id = await saveDraft(article, context, job.id, user.id);
+        firstId ??= id;
+      }
+      await finish({
+        status: "done",
+        article_id: firstId,
+        report: result.report || (result.articles.length ? "" : text.slice(0, 4000)),
+      });
+    } catch (error) {
+      if (!(error instanceof ClaudeError)) console.error("Auftrag fehlgeschlagen:", error);
+      await finish({ status: "error", note: error instanceof Error ? error.message.slice(0, 500) : "Unbekannter Fehler" });
+    }
+  });
+
+  to(TASKS, "ok", "Auftrag gestartet. Die Entwürfe erscheinen unten, sobald Claude fertig ist.");
 }
 
 export type AssistResult = { ok: true; text: string } | { ok: false; error: string };

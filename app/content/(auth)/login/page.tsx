@@ -1,3 +1,4 @@
+import { PasswordInput } from "@/components/content/PasswordField";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Flash, type FlashParams } from "@/components/content/Flash";
@@ -33,12 +34,13 @@ export default async function LoginPage({ searchParams }: { searchParams: FlashP
         </label>
         <label>
           Passwort
-          <input type="password" name="password" required autoComplete="current-password" />
+          <PasswordInput name="password" autoComplete="current-password" />
         </label>
         <div className="row">
           <button className="button" type="submit">
             Anmelden
           </button>
+          <Link href="/content/passwort-vergessen">Passwort vergessen?</Link>
         </div>
       </form>
     </>

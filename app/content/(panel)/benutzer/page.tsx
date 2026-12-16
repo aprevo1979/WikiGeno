@@ -65,22 +65,21 @@ export default async function UsersPage({ searchParams }: { searchParams: FlashP
                         Speichern
                       </button>
                     </form>
-                    <form action={resetUserPassword} className="row">
-                      <input type="hidden" name="user_id" value={p.user_id} />
-                      <input
-                        type="password"
-                        name="password"
-                        placeholder="Neues Passwort (mind. 12 Zeichen)"
-                        aria-label="Neues Passwort"
-                        minLength={12}
-                        required
-                        autoComplete="new-password"
-                        style={{ flex: "1 1 14rem", width: "auto" }}
-                      />
-                      <button className="button small secondary" type="submit">
-                        Passwort setzen
-                      </button>
-                    </form>
+                    <details>
+                      <summary>Passwort zurücksetzen</summary>
+                      <form action={resetUserPassword} className="form" style={{ marginTop: "0.75rem" }}>
+                        <input type="hidden" name="user_id" value={p.user_id} />
+                        <PasswordField
+                          label="Neues Passwort"
+                          hint="Mindestens 12 Zeichen. Bitte auf sicherem Weg weitergeben. Der Benutzer kann sein Passwort auch selbst über „Passwort vergessen?“ auf der Anmeldeseite zurücksetzen."
+                        />
+                        <div className="row">
+                          <button className="button small secondary" type="submit">
+                            Passwort setzen
+                          </button>
+                        </div>
+                      </form>
+                    </details>
                     <form action={deleteUser} className="row">
                       <input type="hidden" name="user_id" value={p.user_id} />
                       <label className="check">

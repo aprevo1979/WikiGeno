@@ -29,6 +29,64 @@ function generatePassword(): string {
   return chars.join("");
 }
 
+function EyeIcon({ crossed }: { crossed: boolean }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+      {crossed && <path d="M4 4l16 16" />}
+    </svg>
+  );
+}
+
+type InputProps = {
+  name: string;
+  value?: string;
+  onChange?: (value: string) => void;
+  visible?: boolean;
+  onToggle?: () => void;
+  autoComplete: "current-password" | "new-password" | "off";
+  minLength?: number;
+  placeholder?: string;
+  ariaLabel?: string;
+};
+
+/**
+ * Passwortfeld, das die Eingabe verdeckt. Das Auge rechts zeigt sie bei Bedarf an.
+ * Ohne visible/onToggle verwaltet das Feld die Sichtbarkeit selbst.
+ */
+export function PasswordInput(props: InputProps) {
+  const [ownVisible, setOwnVisible] = useState(false);
+  const visible = props.visible ?? ownVisible;
+  const toggle = props.onToggle ?? (() => setOwnVisible(!ownVisible));
+
+  return (
+    <span className="pw-wrap">
+      <input
+        type={visible ? "text" : "password"}
+        name={props.name}
+        required
+        minLength={props.minLength}
+        autoComplete={props.autoComplete}
+        spellCheck={false}
+        placeholder={props.placeholder}
+        aria-label={props.ariaLabel}
+        {...(props.onChange ? { value: props.value ?? "", onChange: (e) => props.onChange!(e.target.value) } : {})}
+      />
+      <button
+        type="button"
+        className="pw-eye"
+        onClick={toggle}
+        aria-pressed={visible}
+        aria-label={visible ? "Passwort verbergen" : "Passwort anzeigen"}
+        title={visible ? "Passwort verbergen" : "Passwort anzeigen"}
+      >
+        <EyeIcon crossed={visible} />
+      </button>
+    </span>
+  );
+}
+
 type Props = {
   label: string;
   hint?: string;
@@ -38,7 +96,8 @@ type Props = {
 
 /**
  * Feld für ein neues Passwort mit Schaltfläche, die ein sicheres Passwort
- * erzeugt. Das Passwort entsteht im Browser und wird erst mit dem Formular gesendet.
+ * erzeugt. Das Passwort entsteht im Browser, bleibt verdeckt und wird erst
+ * mit dem Formular gesendet.
  */
 export function PasswordField({ label, hint, repeatName }: Props) {
   const [password, setPassword] = useState("");
@@ -50,8 +109,7 @@ export function PasswordField({ label, hint, repeatName }: Props) {
     const value = generatePassword();
     setPassword(value);
     setRepeat(value);
-    setVisible(true);
-    setMessage("Passwort erzeugt. Bitte jetzt im Passwortmanager speichern oder kopieren.");
+    setMessage("Passwort erzeugt und eingetragen. Bitte kopieren und im Passwortmanager speichern; das Auge zeigt es an.");
   }
 
   async function copy() {
@@ -59,7 +117,7 @@ export function PasswordField({ label, hint, repeatName }: Props) {
       await navigator.clipboard.writeText(password);
       setMessage("In die Zwischenablage kopiert.");
     } catch {
-      setMessage("Kopieren nicht möglich. Bitte das Passwort markieren und von Hand kopieren.");
+      setMessage("Kopieren nicht möglich. Bitte das Passwort mit dem Auge anzeigen und von Hand kopieren.");
     }
   }
 
@@ -68,24 +126,19 @@ export function PasswordField({ label, hint, repeatName }: Props) {
       <label>
         {label}
         <span className="hint">{hint ?? "Mindestens 12 Zeichen."}</span>
-        <input
-          type={visible ? "text" : "password"}
+        <PasswordInput
           name="password"
-          required
-          minLength={12}
-          autoComplete="new-password"
-          spellCheck={false}
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={visible ? { fontFamily: "var(--mono)" } : undefined}
+          onChange={setPassword}
+          visible={visible}
+          onToggle={() => setVisible(!visible)}
+          autoComplete="new-password"
+          minLength={12}
         />
       </label>
       <div className="row">
         <button className="button small secondary" type="button" onClick={generate}>
           Sicheres Passwort erzeugen
-        </button>
-        <button className="button small secondary" type="button" onClick={() => setVisible(!visible)}>
-          {visible ? "Verbergen" : "Anzeigen"}
         </button>
         <button className="button small secondary" type="button" onClick={copy} disabled={!password}>
           Kopieren
@@ -99,16 +152,14 @@ export function PasswordField({ label, hint, repeatName }: Props) {
       {repeatName && (
         <label>
           {label} wiederholen
-          <input
-            type={visible ? "text" : "password"}
+          <PasswordInput
             name={repeatName}
-            required
-            minLength={12}
-            autoComplete="new-password"
-            spellCheck={false}
             value={repeat}
-            onChange={(e) => setRepeat(e.target.value)}
-            style={visible ? { fontFamily: "var(--mono)" } : undefined}
+            onChange={setRepeat}
+            visible={visible}
+            onToggle={() => setVisible(!visible)}
+            autoComplete="new-password"
+            minLength={12}
           />
         </label>
       )}

@@ -51,6 +51,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
               <li>
                 <Link href="/content/import">KI-Import (PDF, Text)</Link>
               </li>
+              <li>
+                <Link href="/content/auftraege">KI-Aufträge</Link>
+              </li>
             </ul>
           </nav>
           {isAdmin && (

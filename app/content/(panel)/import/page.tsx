@@ -32,6 +32,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Flash
   const { data } = await supabase
     .from("imports")
     .select("id, kind, mode, source_name, status, note, article_id, created_at")
+    .in("kind", ["pdf", "text"])
     .order("created_at", { ascending: false })
     .limit(20);
   const jobs = (data ?? []) as Job[];

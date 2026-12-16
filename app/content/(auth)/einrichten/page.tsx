@@ -1,4 +1,4 @@
-import { PasswordField } from "@/components/content/PasswordField";
+import { PasswordField, PasswordInput } from "@/components/content/PasswordField";
 import { redirect } from "next/navigation";
 import { Flash, type FlashParams } from "@/components/content/Flash";
 import { setupAdmin } from "@/lib/content/actions";
@@ -26,7 +26,7 @@ export default async function SetupPage({ searchParams }: { searchParams: FlashP
           <label>
             Einrichtungscode
             <span className="hint">Der Wert der Umgebungsvariable CONTENT_SETUP_CODE.</span>
-            <input type="password" name="code" required autoComplete="off" />
+            <PasswordInput name="code" autoComplete="off" />
           </label>
           <label>
             Name

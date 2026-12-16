@@ -1,0 +1,95 @@
+{
+  "categories": [
+    { "slug": "grundlagen", "name": "Grundlagen", "description": "Was eine Genossenschaft ist und wodurch sie sich von anderen Rechtsformen unterscheidet.", "position": 1 },
+    { "slug": "gruendung", "name": "Gründung", "description": "Von der Idee über die Satzung bis zur Eintragung ins Genossenschaftsregister.", "position": 2 },
+    { "slug": "organe", "name": "Organe", "description": "Vorstand, Aufsichtsrat und Generalversammlung und ihre Aufgaben.", "position": 3 },
+    { "slug": "mitgliedschaft", "name": "Mitgliedschaft", "description": "Beitritt, Geschäftsanteile, Rechte, Pflichten und Ausscheiden der Mitglieder.", "position": 4 },
+    { "slug": "pruefung", "name": "Prüfung", "description": "Prüfungsverbände, Pflichtprüfung und Erleichterungen für kleine Genossenschaften.", "position": 5 }
+  ],
+  "articles": [
+    {
+      "slug": "eingetragene-genossenschaft",
+      "title": "Eingetragene Genossenschaft",
+      "category": "grundlagen",
+      "summary": "Die eingetragene Genossenschaft (eG) ist eine Rechtsform, deren Zweck die Förderung ihrer Mitglieder durch einen gemeinschaftlichen Geschäftsbetrieb ist.",
+      "content": "Die **eingetragene Genossenschaft** (abgekürzt **eG**) ist eine Gesellschaft mit nicht geschlossener Mitgliederzahl. Ihr Zweck ist darauf gerichtet, den Erwerb oder die Wirtschaft ihrer Mitglieder oder deren soziale oder kulturelle Belange durch einen gemeinschaftlichen Geschäftsbetrieb zu fördern (§ 1 GenG). Rechtsgrundlage ist das [[Genossenschaftsgesetz]].\n\n## Merkmale\n\n- **Förderzweck:** Im Mittelpunkt steht der Nutzen für die Mitglieder, nicht die Rendite auf eingesetztes Kapital. Siehe [[Förderzweck]].\n- **Offene Mitgliederzahl:** Mitglieder können beitreten und ausscheiden, ohne dass die Satzung geändert oder ein Notar eingeschaltet werden muss.\n- **Mindestens drei Mitglieder:** Eine Genossenschaft braucht mindestens drei Mitglieder (§ 4 GenG).\n- **Ein Mitglied, eine Stimme:** In der [[Generalversammlung]] hat grundsätzlich jedes Mitglied eine Stimme, unabhängig von der Zahl seiner Geschäftsanteile (§ 43 Abs. 3 GenG).\n- **Beschränkte Haftung:** Für Verbindlichkeiten haftet den Gläubigern nur das Vermögen der Genossenschaft (§ 2 GenG). Siehe [[Geschäftsanteil und Haftung]].\n\n## Rechtsnatur\n\nDie eG ist eine juristische Person und gilt als Kaufmann im Sinne des Handelsgesetzbuchs (§ 17 GenG). Sie entsteht mit der Eintragung in das Genossenschaftsregister. Siehe [[Gründung einer Genossenschaft]].\n\n## Organe\n\nDie Genossenschaft hat einen [[Vorstand]], einen [[Aufsichtsrat]] und die [[Generalversammlung]]. Für Genossenschaften mit nicht mehr als 20 Mitgliedern sieht das Gesetz Erleichterungen vor, siehe [[Kleingenossenschaft]].\n\n## Prüfung\n\nJede Genossenschaft muss einem [[Prüfungsverband]] angehören und wird von diesem regelmäßig geprüft, siehe [[Pflichtprüfung]]."
+    },
+    {
+      "slug": "genossenschaftsgesetz",
+      "title": "Genossenschaftsgesetz",
+      "category": "grundlagen",
+      "summary": "Das Genossenschaftsgesetz (GenG) regelt Gründung, Verfassung, Prüfung und Auflösung der eingetragenen Genossenschaft in Deutschland.",
+      "content": "Das **Genossenschaftsgesetz** (**GenG**, amtlich: *Gesetz betreffend die Erwerbs- und Wirtschaftsgenossenschaften*) ist die zentrale Rechtsgrundlage der [[Eingetragene Genossenschaft|eingetragenen Genossenschaft]] in Deutschland.\n\n## Inhalt\n\nDas Gesetz regelt unter anderem:\n\n- die Errichtung der Genossenschaft und den Mindestinhalt der [[Satzung]],\n- die Rechtsverhältnisse der Genossenschaft und ihrer Mitglieder,\n- die Organe [[Vorstand]], [[Aufsichtsrat]] und [[Generalversammlung]],\n- die [[Pflichtprüfung]] und die [[Prüfungsverband|Prüfungsverbände]],\n- das Ausscheiden einzelner Mitglieder,\n- Auflösung, Insolvenz und Nachschusspflicht.\n\n## Ergänzende Vorschriften\n\nNeben dem Genossenschaftsgesetz gelten für Genossenschaften unter anderem das Handelsgesetzbuch (insbesondere die Vorschriften zur Rechnungslegung, §§ 336 ff. HGB), die Genossenschaftsregisterverordnung sowie das Umwandlungsgesetz."
+    },
+    {
+      "slug": "foerderzweck",
+      "title": "Förderzweck",
+      "category": "grundlagen",
+      "summary": "Der Förderzweck verpflichtet die Genossenschaft, ihre Mitglieder durch den gemeinschaftlichen Geschäftsbetrieb zu fördern.",
+      "content": "Der **Förderzweck** (auch *Förderauftrag*) ist das prägende Merkmal der [[Eingetragene Genossenschaft|eingetragenen Genossenschaft]]. Nach § 1 GenG muss der Zweck der Genossenschaft darauf gerichtet sein, den Erwerb oder die Wirtschaft ihrer Mitglieder oder deren soziale oder kulturelle Belange durch gemeinschaftlichen Geschäftsbetrieb zu fördern.\n\n## Bedeutung\n\nDie Mitglieder sind zugleich Eigentümer und Nutzer der Genossenschaft, etwa als Kunden, Lieferanten, Mieter oder Beschäftigte. Der wirtschaftliche Erfolg der Genossenschaft ist kein Selbstzweck, sondern Mittel, um die Mitglieder zu fördern.\n\n## Beispiele\n\n- Eine Wohnungsgenossenschaft versorgt ihre Mitglieder mit Wohnraum.\n- Eine Einkaufsgenossenschaft verschafft ihren Mitgliedern günstige Einkaufsbedingungen.\n- Eine Energiegenossenschaft erzeugt gemeinschaftlich Energie.\n- Eine Sozial- oder Kulturgenossenschaft betreibt zum Beispiel einen Dorfladen, ein Kino oder eine Kindertagesstätte.\n\n## Investierende Mitglieder\n\nDie [[Satzung]] kann zulassen, dass Personen als *investierende Mitglieder* aufgenommen werden, die für die Nutzung der Einrichtungen der Genossenschaft nicht in Frage kommen (§ 8 Abs. 2 GenG). Das Gesetz stellt sicher, dass sie die übrigen Mitglieder nicht überstimmen können."
+    },
+    {
+      "slug": "kleingenossenschaft",
+      "title": "Kleingenossenschaft",
+      "category": "grundlagen",
+      "summary": "Als Kleingenossenschaft wird üblicherweise eine Genossenschaft mit nicht mehr als 20 Mitgliedern bezeichnet, für die das Gesetz Erleichterungen vorsieht.",
+      "content": "**Kleingenossenschaft** ist kein gesetzlich definierter Begriff. Üblicherweise wird damit eine [[Eingetragene Genossenschaft|eingetragene Genossenschaft]] mit nicht mehr als 20 Mitgliedern bezeichnet, für die das [[Genossenschaftsgesetz]] Erleichterungen bei den Organen vorsieht.\n\n## Erleichterungen bei den Organen\n\n- **Vorstand:** Die [[Satzung]] kann bestimmen, dass der [[Vorstand]] aus nur einer Person besteht (§ 24 Abs. 2 GenG).\n- **Aufsichtsrat:** Die Satzung kann auf einen [[Aufsichtsrat]] verzichten. Seine Rechte und Pflichten nimmt dann grundsätzlich die [[Generalversammlung]] wahr (§ 9 Abs. 1 GenG).\n\n## Erleichterungen bei der Prüfung\n\nUnabhängig von der Mitgliederzahl gibt es Erleichterungen, die an die Größe des Geschäftsbetriebs anknüpfen, etwa die vereinfachte Prüfung für Kleinstgenossenschaften (§ 53a GenG). Siehe [[Pflichtprüfung]]."
+    },
+    {
+      "slug": "gruendung-einer-genossenschaft",
+      "title": "Gründung einer Genossenschaft",
+      "category": "gruendung",
+      "summary": "Die Gründung einer Genossenschaft führt von der Satzung über die Gründungsprüfung durch einen Prüfungsverband bis zur Eintragung ins Genossenschaftsregister.",
+      "content": "Die Gründung einer [[Eingetragene Genossenschaft|eingetragenen Genossenschaft]] erfolgt in mehreren Schritten. Ein Notar ist für die Errichtung der Satzung nicht erforderlich; die Anmeldung zum Register muss jedoch öffentlich beglaubigt werden.\n\n## Ablauf\n\n1. **Geschäftsidee und Konzept:** Die Gründer klären, wie die Genossenschaft ihre Mitglieder fördern soll (siehe [[Förderzweck]]), und erstellen einen Wirtschaftsplan.\n2. **Satzung:** Mindestens drei Gründungsmitglieder (§ 4 GenG) stellen die [[Satzung]] schriftlich auf und unterzeichnen sie (§ 5, § 11 GenG).\n3. **Gründungsversammlung:** Die Mitglieder wählen die Organe, also [[Vorstand]] und [[Aufsichtsrat]], soweit die Satzung nichts anderes vorsieht.\n4. **Gründungsprüfung:** Ein [[Prüfungsverband]] bescheinigt, dass die Genossenschaft zum Beitritt zugelassen ist, und gibt eine gutachtliche Äußerung dazu ab, ob nach den persönlichen oder wirtschaftlichen Verhältnissen eine Gefährdung der Belange der Mitglieder oder der Gläubiger zu besorgen ist (§ 11 Abs. 2 Nr. 3 GenG).\n5. **Anmeldung:** Der Vorstand meldet die Genossenschaft beim zuständigen Registergericht zur Eintragung in das Genossenschaftsregister an (§ 11 GenG).\n6. **Eintragung:** Mit der Eintragung erlangt die Genossenschaft die Rechte einer eingetragenen Genossenschaft (§ 13 GenG) und führt den Zusatz „eG“.\n\n## Zwischen Gründung und Eintragung\n\nZwischen der Errichtung der Satzung und der Eintragung besteht die Genossenschaft als sogenannte *Vorgenossenschaft*. Wer in dieser Phase für sie handelt, sollte die damit verbundenen Haftungsfragen kennen."
+    },
+    {
+      "slug": "satzung",
+      "title": "Satzung",
+      "category": "gruendung",
+      "summary": "Die Satzung ist das Grundgesetz der Genossenschaft. Sie bedarf der Schriftform und muss einen gesetzlichen Mindestinhalt haben.",
+      "content": "Die **Satzung** (früher auch *Statut*) regelt die Verfassung der [[Eingetragene Genossenschaft|eingetragenen Genossenschaft]]. Sie bedarf der schriftlichen Form (§ 5 GenG).\n\n## Mindestinhalt\n\nNach § 6 und § 7 GenG muss die Satzung unter anderem enthalten:\n\n- die Firma und den Sitz der Genossenschaft,\n- den Gegenstand des Unternehmens,\n- Bestimmungen darüber, ob die Mitglieder im Insolvenzfall Nachschüsse leisten müssen (unbeschränkt, beschränkt auf eine Haftsumme oder gar nicht),\n- Bestimmungen über die Form der Einberufung der [[Generalversammlung]] und die Beurkundung ihrer Beschlüsse,\n- Bestimmungen über die Form der Bekanntmachungen der Genossenschaft,\n- den Betrag des Geschäftsanteils und die Einzahlungen darauf (siehe [[Geschäftsanteil und Haftung]]),\n- die Bildung einer gesetzlichen Rücklage zur Deckung von Bilanzverlusten.\n\n## Satzungsänderung\n\nÜber Änderungen der Satzung beschließt die Generalversammlung (§ 16 GenG). Für bestimmte Änderungen verlangt das Gesetz eine Mehrheit von mindestens drei Vierteln der abgegebenen Stimmen. Die Änderung wird erst mit der Eintragung in das Genossenschaftsregister wirksam."
+    },
+    {
+      "slug": "vorstand",
+      "title": "Vorstand",
+      "category": "organe",
+      "summary": "Der Vorstand leitet die Genossenschaft in eigener Verantwortung und vertritt sie gerichtlich und außergerichtlich.",
+      "content": "Der **Vorstand** leitet die [[Eingetragene Genossenschaft|Genossenschaft]] unter eigener Verantwortung (§ 27 GenG) und vertritt sie gerichtlich und außergerichtlich (§ 24 Abs. 1 GenG).\n\n## Zusammensetzung und Bestellung\n\n- Der Vorstand besteht aus zwei Personen und wird von der [[Generalversammlung]] gewählt und abberufen. Die [[Satzung]] kann eine höhere Zahl sowie eine andere Art der Bestellung und Abberufung bestimmen, zum Beispiel durch den [[Aufsichtsrat]] (§ 24 Abs. 2 GenG).\n- Bei Genossenschaften mit nicht mehr als 20 Mitgliedern kann die Satzung bestimmen, dass der Vorstand aus einer Person besteht (siehe [[Kleingenossenschaft]]).\n- Die Mitglieder des Vorstands müssen grundsätzlich Mitglieder der Genossenschaft und natürliche Personen sein (§ 9 Abs. 2 GenG).\n\n## Sorgfaltspflicht\n\nDie Vorstandsmitglieder haben bei ihrer Geschäftsführung die Sorgfalt eines ordentlichen und gewissenhaften Geschäftsleiters einer Genossenschaft anzuwenden (§ 34 GenG). Bei Pflichtverletzungen können sie der Genossenschaft zum Schadensersatz verpflichtet sein."
+    },
+    {
+      "slug": "aufsichtsrat",
+      "title": "Aufsichtsrat",
+      "category": "organe",
+      "summary": "Der Aufsichtsrat überwacht die Geschäftsführung des Vorstands. Kleine Genossenschaften können auf ihn verzichten.",
+      "content": "Der **Aufsichtsrat** überwacht den [[Vorstand]] bei dessen Geschäftsführung (§ 38 GenG). Er kann dazu jederzeit Auskunft verlangen und die Bücher und Schriften der [[Eingetragene Genossenschaft|Genossenschaft]] einsehen.\n\n## Zusammensetzung\n\nDer Aufsichtsrat besteht, sofern die [[Satzung]] keine höhere Zahl festsetzt, aus drei von der [[Generalversammlung]] zu wählenden Personen (§ 36 GenG). Aufsichtsratsmitglieder dürfen nicht zugleich Vorstandsmitglieder sein (§ 37 GenG).\n\n## Verzicht auf den Aufsichtsrat\n\nBei Genossenschaften mit nicht mehr als 20 Mitgliedern kann durch Bestimmung in der Satzung auf einen Aufsichtsrat verzichtet werden. In diesem Fall nimmt die Generalversammlung die Rechte und Pflichten des Aufsichtsrats wahr, soweit das Gesetz nichts anderes bestimmt (§ 9 Abs. 1 GenG). Siehe [[Kleingenossenschaft]]."
+    },
+    {
+      "slug": "generalversammlung",
+      "title": "Generalversammlung",
+      "category": "organe",
+      "summary": "In der Generalversammlung üben die Mitglieder ihre Rechte in den Angelegenheiten der Genossenschaft aus.",
+      "content": "Die **Generalversammlung** ist das Organ, in dem die Mitglieder ihre Rechte in den Angelegenheiten der [[Eingetragene Genossenschaft|Genossenschaft]] ausüben (§ 43 GenG).\n\n## Stimmrecht\n\nJedes Mitglied hat eine Stimme, unabhängig von der Zahl seiner Geschäftsanteile (§ 43 Abs. 3 GenG). Die [[Satzung]] kann unter engen gesetzlichen Voraussetzungen Mehrstimmrechte vorsehen.\n\n## Aufgaben\n\nDie Generalversammlung beschließt unter anderem über:\n\n- die Feststellung des Jahresabschlusses und die Verwendung des Jahresüberschusses oder die Deckung eines Jahresfehlbetrags (§ 48 GenG),\n- die Entlastung von [[Vorstand]] und [[Aufsichtsrat]],\n- Änderungen der Satzung (§ 16 GenG),\n- die Wahl der Mitglieder des Aufsichtsrats und, soweit die Satzung nichts anderes bestimmt, des Vorstands.\n\n## Vertreterversammlung\n\nBei Genossenschaften mit mehr als 1.500 Mitgliedern kann die Satzung bestimmen, dass die Generalversammlung aus Vertretern der Mitglieder besteht (§ 43a GenG)."
+    },
+    {
+      "slug": "geschaeftsanteil-und-haftung",
+      "title": "Geschäftsanteil und Haftung",
+      "category": "mitgliedschaft",
+      "summary": "Mitglieder beteiligen sich mit Geschäftsanteilen an der Genossenschaft. Für Verbindlichkeiten haftet nur das Vermögen der Genossenschaft.",
+      "content": "## Geschäftsanteil\n\nDer **Geschäftsanteil** ist der Betrag, bis zu dem sich ein Mitglied mit Einlagen an der [[Eingetragene Genossenschaft|Genossenschaft]] beteiligen kann. Seine Höhe legt die [[Satzung]] fest (§ 7 GenG). Die Satzung kann zulassen oder vorschreiben, dass sich ein Mitglied mit mehreren Geschäftsanteilen beteiligt (§ 7a GenG).\n\nDas **Geschäftsguthaben** ist der Betrag, der tatsächlich auf die Geschäftsanteile eingezahlt ist, verändert um zugeschriebene Gewinne und abgeschriebene Verluste.\n\n## Haftung\n\nFür die Verbindlichkeiten der Genossenschaft haftet den Gläubigern nur das Vermögen der Genossenschaft (§ 2 GenG). Die Mitglieder haften den Gläubigern nicht persönlich.\n\n## Nachschusspflicht\n\nDie Satzung muss bestimmen, ob die Mitglieder im Fall der Insolvenz Nachschüsse zur Insolvenzmasse leisten müssen: unbeschränkt, beschränkt auf eine bestimmte Haftsumme oder überhaupt nicht (§ 6 Nr. 3 GenG).\n\n## Ausscheiden\n\nEin Mitglied kann seine Mitgliedschaft zum Schluss eines Geschäftsjahres kündigen. Die Kündigung muss mindestens drei Monate vorher in schriftlicher Form erklärt werden; die Satzung kann eine längere Frist von höchstens fünf Jahren bestimmen (§ 65 GenG). Nach dem Ausscheiden wird das Geschäftsguthaben auf der Grundlage der Bilanz ausgezahlt (§ 73 GenG)."
+    },
+    {
+      "slug": "pruefungsverband",
+      "title": "Prüfungsverband",
+      "category": "pruefung",
+      "summary": "Jede Genossenschaft muss einem genossenschaftlichen Prüfungsverband angehören, der sie regelmäßig prüft.",
+      "content": "Ein **genossenschaftlicher Prüfungsverband** ist ein Verband, dem das Prüfungsrecht staatlich verliehen wurde. Jede [[Eingetragene Genossenschaft|Genossenschaft]] muss einem solchen Verband angehören (§ 54 GenG).\n\n## Aufgaben\n\n- **Gründungsprüfung:** Vor der Eintragung gibt der Verband eine gutachtliche Äußerung zur Gründung ab. Siehe [[Gründung einer Genossenschaft]].\n- **Pflichtprüfung:** Der Verband prüft die wirtschaftlichen Verhältnisse und die Ordnungsmäßigkeit der Geschäftsführung seiner Mitgliedsgenossenschaften. Siehe [[Pflichtprüfung]].\n- **Betreuung:** Viele Verbände beraten ihre Mitglieder darüber hinaus in rechtlichen, steuerlichen und betriebswirtschaftlichen Fragen.\n\n## Rechtsform und Aufsicht\n\nDer Prüfungsverband soll die Rechtsform des eingetragenen Vereins haben (§ 63b GenG). Das Prüfungsrecht wird von der zuständigen obersten Landesbehörde verliehen (§ 63 GenG), die auch die Aufsicht über den Verband führt.\n\n## Wahl des Verbands\n\nDie Genossenschaft kann ihren Prüfungsverband frei wählen und unter Einhaltung der Kündigungsfrist wechseln. Scheidet sie aus einem Verband aus, muss sie einem anderen beitreten."
+    },
+    {
+      "slug": "pflichtpruefung",
+      "title": "Pflichtprüfung",
+      "category": "pruefung",
+      "summary": "Bei der Pflichtprüfung stellt der Prüfungsverband die wirtschaftlichen Verhältnisse und die Ordnungsmäßigkeit der Geschäftsführung fest.",
+      "content": "Die **Pflichtprüfung** dient dazu, die wirtschaftlichen Verhältnisse und die Ordnungsmäßigkeit der Geschäftsführung der [[Eingetragene Genossenschaft|Genossenschaft]] festzustellen. Geprüft werden die Einrichtungen, die Vermögenslage sowie die Geschäftsführung einschließlich der Führung der Mitgliederliste (§ 53 Abs. 1 GenG). Durchgeführt wird sie vom [[Prüfungsverband]].\n\n## Prüfungsrhythmus\n\n- Die Prüfung findet mindestens in jedem zweiten Geschäftsjahr statt.\n- Bei Genossenschaften, deren Bilanzsumme 2 Millionen Euro übersteigt, findet sie in jedem Geschäftsjahr statt.\n\n## Prüfung des Jahresabschlusses\n\nÜberschreitet die Genossenschaft bestimmte Größenmerkmale bei Bilanzsumme und Umsatzerlösen, ist im Rahmen der Pflichtprüfung auch der Jahresabschluss unter Einbeziehung der Buchführung und des Lageberichts zu prüfen (§ 53 Abs. 2 GenG).\n\n## Vereinfachte Prüfung\n\nFür Kleinstgenossenschaften sieht § 53a GenG unter bestimmten Voraussetzungen eine vereinfachte Prüfung vor, bei der sich der Verband bei jeder zweiten Prüfung auf die Durchsicht eingereichter Unterlagen beschränken kann.\n\n## Prüfungsbericht\n\nDer Verband berichtet schriftlich über das Ergebnis der Prüfung (§ 58 GenG). Der [[Vorstand]] muss den Prüfungsbericht bei der Einberufung der nächsten [[Generalversammlung]] als Gegenstand der Beschlussfassung ankündigen (§ 59 GenG)."
+    }
+  ]
+}

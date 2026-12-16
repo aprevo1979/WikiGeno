@@ -245,6 +245,43 @@ function saveError(error: { code?: string; message: string }): string {
     : `Nicht gespeichert: ${error.message}`;
 }
 
+/**
+ * Massenfunktion der Artikelliste: veröffentlicht die markierten Artikel oder
+ * setzt sie auf Entwurf zurück.
+ */
+export async function bulkSetStatus(form: FormData) {
+  const { supabase, user } = await requireEditor();
+  const filter = field(form, "filter");
+  const back = (kind: "ok" | "fehler", message: string): never =>
+    redirect(
+      `/content/artikel?${filter === "draft" || filter === "published" ? `status=${filter}&` : ""}${kind}=${encodeURIComponent(message)}`,
+    );
+
+  const status = field(form, "intent") === "draft" ? "draft" : "published";
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const ids = [...new Set(form.getAll("ids").map(String))].filter((id) => uuid.test(id)).slice(0, 500);
+  if (ids.length === 0) back("fehler", "Bitte zuerst Artikel markieren.");
+
+  // Nur Artikel anfassen, deren Status sich wirklich ändert: sonst entstünden
+  // leere Einträge in der Versionsgeschichte.
+  const { data, error } = await supabase
+    .from("articles")
+    .update({ status, updated_by: user.id })
+    .in("id", ids)
+    .neq("status", status)
+    .select("id");
+  if (error) back("fehler", `Nicht geändert: ${error.message}`);
+
+  const changed = data?.length ?? 0;
+  if (changed > 0) refreshSite();
+  const done = status === "published" ? "veröffentlicht" : "auf Entwurf zurückgesetzt";
+  const rest = ids.length - changed;
+  back(
+    "ok",
+    `${changed} Artikel ${done}.${rest > 0 ? ` ${rest} ${rest === 1 ? "war" : "waren"} es schon oder nicht mehr vorhanden.` : ""}`,
+  );
+}
+
 export async function deleteArticle(form: FormData) {
   const { supabase } = await requireAdmin();
   const id = field(form, "id");

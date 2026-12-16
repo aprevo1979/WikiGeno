@@ -5,7 +5,7 @@ import { requireEditor } from "@/lib/content/guard";
 
 export const metadata: Metadata = { title: "Artikel" };
 
-const date = new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeZone: "Europe/Berlin" });
+const date = new Intl.DateTimeFormat("de-DE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Berlin" });
 
 type Row = {
   id: string;
@@ -56,7 +56,7 @@ export default async function ArticleListPage({ searchParams }: { searchParams: 
                   {a.status === "published" ? "veröffentlicht" : "Entwurf"}
                 </span>
               </td>
-              <td>{date.format(new Date(a.updated_at))}</td>
+              <td style={{ whiteSpace: "nowrap" }}>{date.format(new Date(a.updated_at))} Uhr</td>
             </tr>
           ))}
         </tbody>

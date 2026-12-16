@@ -21,7 +21,7 @@ type Params = Promise<{ ok?: string; fehler?: string; status?: string }>;
 export default async function ArticleListPage({ searchParams }: { searchParams: Params }) {
   const params = await searchParams;
   const filter = params.status === "draft" || params.status === "published" ? params.status : "";
-  const { supabase } = await requireEditor();
+  const { supabase, profile } = await requireEditor();
   const { data, error } = await supabase
     .from("articles")
     .select("id, title, status, updated_at, category:categories(name)")
@@ -66,7 +66,7 @@ export default async function ArticleListPage({ searchParams }: { searchParams: 
           </Link>
         ))}
       </nav>
-      <ArticleTable rows={rows} filter={filter} />
+      <ArticleTable rows={rows} filter={filter} canDelete={profile.role === "admin"} />
     </>
   );
 }

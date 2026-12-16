@@ -282,6 +282,26 @@ export async function bulkSetStatus(form: FormData) {
   );
 }
 
+/** Massenfunktion der Artikelliste: löscht die markierten Artikel endgültig (nur Administrator). */
+export async function bulkDelete(form: FormData) {
+  const { supabase } = await requireAdmin();
+  const filter = field(form, "filter");
+  const back = (kind: "ok" | "fehler", message: string): never =>
+    redirect(
+      `/content/artikel?${filter === "draft" || filter === "published" ? `status=${filter}&` : ""}${kind}=${encodeURIComponent(message)}`,
+    );
+
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const ids = [...new Set(form.getAll("ids").map(String))].filter((id) => uuid.test(id)).slice(0, 500);
+  if (ids.length === 0) back("fehler", "Bitte zuerst Artikel markieren.");
+
+  const { data, error } = await supabase.from("articles").delete().in("id", ids).select("id");
+  if (error) back("fehler", `Nicht gelöscht: ${error.message}`);
+  const deleted = data?.length ?? 0;
+  if (deleted > 0) refreshSite();
+  back("ok", `${deleted} Artikel gelöscht.`);
+}
+
 export async function deleteArticle(form: FormData) {
   const { supabase } = await requireAdmin();
   const id = field(form, "id");

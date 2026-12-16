@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { bulkSetStatus } from "@/lib/content/actions";
+import { bulkDelete, bulkSetStatus } from "@/lib/content/actions";
 
 export type ArticleRow = {
   id: string;
@@ -13,7 +13,7 @@ export type ArticleRow = {
 };
 
 /** Artikelliste mit Auswahlkästchen und Massenfunktion. */
-export function ArticleTable({ rows, filter }: { rows: ArticleRow[]; filter: string }) {
+export function ArticleTable({ rows, filter, canDelete }: { rows: ArticleRow[]; filter: string; canDelete: boolean }) {
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const all = useRef<HTMLInputElement>(null);
 
@@ -52,6 +52,23 @@ export function ArticleTable({ rows, filter }: { rows: ArticleRow[]; filter: str
         <button className="button secondary small" type="submit" name="intent" value="draft" disabled={published === 0}>
           Auf Entwurf zurücksetzen{published > 0 ? ` (${published})` : ""}
         </button>
+        {canDelete && (
+          <button
+            className="button danger small"
+            type="submit"
+            formAction={bulkDelete}
+            disabled={count === 0}
+            onClick={(event) => {
+              const text =
+                `${count} Artikel endgültig löschen?` +
+                (published > 0 ? ` Davon ${published === 1 ? "ist 1" : `sind ${published}`} veröffentlicht.` : "") +
+                " Die Artikel und ihre früheren Fassungen lassen sich nicht wiederherstellen.";
+              if (!window.confirm(text)) event.preventDefault();
+            }}
+          >
+            Löschen{count > 0 ? ` (${count})` : ""}
+          </button>
+        )}
       </div>
       <table className="table">
         <thead>

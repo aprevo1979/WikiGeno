@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Erneuert die Anmeldung der Redaktion. Läuft nur für /redaktion,
+// Erneuert die Anmeldung der Redaktion. Läuft nur für /content,
 // öffentliche Wiki-Seiten bleiben davon unberührt.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -26,5 +26,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/redaktion/:path*"],
+  matcher: ["/content/:path*"],
 };

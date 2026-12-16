@@ -23,15 +23,27 @@ export async function serverClient() {
   );
 }
 
-/** Liefert den angemeldeten Benutzer, wenn er zur Redaktion gehört, sonst null. */
+export type Role = "admin" | "editor";
+
+export type Profile = {
+  user_id: string;
+  email: string;
+  display_name: string;
+  role: Role;
+  active: boolean;
+  created_at: string;
+};
+
+/** Liefert das angemeldete, aktive Redaktionsmitglied, sonst null. */
 export async function currentEditor() {
   const supabase = await serverClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;
-  const { data: row } = await supabase
-    .from("editors")
-    .select("user_id")
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("user_id, email, display_name, role, active, created_at")
     .eq("user_id", data.user.id)
     .maybeSingle();
-  return row ? { supabase, user: data.user } : null;
+  if (!profile || !profile.active) return null;
+  return { supabase, user: data.user, profile: profile as Profile };
 }

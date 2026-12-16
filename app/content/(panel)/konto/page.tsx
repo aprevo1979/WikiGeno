@@ -1,3 +1,4 @@
+import { PasswordField } from "@/components/content/PasswordField";
 import type { Metadata } from "next";
 import { Flash, type FlashParams } from "@/components/content/Flash";
 import { changeOwnPassword } from "@/lib/content/actions";
@@ -18,15 +19,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Flas
       <Flash params={params} />
       <h2>Passwort ändern</h2>
       <form className="form" action={changeOwnPassword}>
-        <label>
-          Neues Passwort
-          <span className="hint">Mindestens 12 Zeichen.</span>
-          <input type="password" name="password" required minLength={12} autoComplete="new-password" />
-        </label>
-        <label>
-          Neues Passwort wiederholen
-          <input type="password" name="password2" required minLength={12} autoComplete="new-password" />
-        </label>
+        <PasswordField label="Neues Passwort" repeatName="password2" />
         <div className="row">
           <button className="button" type="submit">
             Passwort ändern

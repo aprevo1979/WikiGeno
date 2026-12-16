@@ -1,3 +1,4 @@
+import { PasswordField } from "@/components/content/PasswordField";
 import { redirect } from "next/navigation";
 import { Flash, type FlashParams } from "@/components/content/Flash";
 import { setupAdmin } from "@/lib/content/actions";
@@ -35,15 +36,7 @@ export default async function SetupPage({ searchParams }: { searchParams: FlashP
             E-Mail-Adresse
             <input type="email" name="email" required autoComplete="username" />
           </label>
-          <label>
-            Passwort
-            <span className="hint">Mindestens 12 Zeichen.</span>
-            <input type="password" name="password" required minLength={12} autoComplete="new-password" />
-          </label>
-          <label>
-            Passwort wiederholen
-            <input type="password" name="password2" required minLength={12} autoComplete="new-password" />
-          </label>
+          <PasswordField label="Passwort" repeatName="password2" />
           <div className="row">
             <button className="button" type="submit">
               Administratorkonto anlegen

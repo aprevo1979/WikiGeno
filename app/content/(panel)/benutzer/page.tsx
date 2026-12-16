@@ -1,3 +1,4 @@
+import { PasswordField } from "@/components/content/PasswordField";
 import type { Metadata } from "next";
 import { Flash, type FlashParams } from "@/components/content/Flash";
 import { createUser, deleteUser, resetUserPassword, updateUser } from "@/lib/content/actions";
@@ -116,14 +117,10 @@ export default async function UsersPage({ searchParams }: { searchParams: FlashP
             </select>
           </label>
         </div>
-        <label>
-          Startpasswort
-          <span className="hint">
-            Mindestens 12 Zeichen. Bitte auf sicherem Weg weitergeben; der Benutzer ändert es nach der ersten Anmeldung
-            unter „Konto“.
-          </span>
-          <input type="password" name="password" required minLength={12} autoComplete="new-password" />
-        </label>
+        <PasswordField
+          label="Startpasswort"
+          hint="Mindestens 12 Zeichen. Bitte auf sicherem Weg weitergeben; der Benutzer ändert es nach der ersten Anmeldung unter „Konto“."
+        />
         <div className="row">
           <button className="button" type="submit" disabled={!adminConfigured}>
             Benutzer anlegen

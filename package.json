@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seed:sql": "node scripts/make-seed-sql.mjs"
+    "seed:sql": "node scripts/make-seed-sql.mjs",
+    "geng:sql": "node scripts/make-geng-sql.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

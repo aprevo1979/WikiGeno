@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getArticles } from "@/lib/data";
+import { shareMeta } from "@/lib/seo";
+import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Alle Artikel",
-  description: "Alle Artikel von A bis Z.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  const title = "Alle Artikel";
+  const description = `Alle Artikel von ${settings.siteName} zur eingetragenen Genossenschaft von A bis Z.`;
+  return { title, description, ...shareMeta({ title, description, path: "/artikel", siteName: settings.siteName }) };
+}
 
 function initial(title: string): string {
   const first = title.trim().charAt(0).toUpperCase();

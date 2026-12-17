@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { getArticle } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
+import { PUBLISHER, absolute, shareMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
@@ -16,12 +18,18 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticle(slug);
+  const [article, settings] = await Promise.all([getArticle(slug), getSettings()]);
   if (!article) return { title: "Artikel nicht gefunden" };
   return {
     title: article.title,
     description: article.summary,
-    alternates: { canonical: `/wiki/${article.slug}` },
+    ...shareMeta({
+      title: article.title,
+      description: article.summary,
+      path: `/wiki/${article.slug}`,
+      siteName: settings.siteName,
+      modified: article.updated_at,
+    }),
   };
 }
 
@@ -34,6 +42,8 @@ export default async function ArticlePage({ params }: Props) {
   const updated = new Intl.DateTimeFormat("de-DE", { dateStyle: "long", timeZone: "Europe/Berlin" }).format(
     new Date(article.updated_at),
   );
+
+  const url = absolute(`/wiki/${article.slug}`);
 
   // Nummerierung wie im Wikipedia-Inhaltsverzeichnis: 1, 1.1, 2 …
   let major = 0;
@@ -50,6 +60,43 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Article",
+              headline: article.title,
+              description: article.summary,
+              inLanguage: "de",
+              dateModified: article.updated_at,
+              mainEntityOfPage: url,
+              url,
+              ...(article.category ? { articleSection: article.category.name } : {}),
+              author: PUBLISHER,
+              publisher: PUBLISHER,
+              isPartOf: { "@type": "WebSite", name: settings.siteName, url: absolute("/") },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Startseite", item: absolute("/") },
+                ...(article.category
+                  ? [
+                      {
+                        "@type": "ListItem",
+                        position: 2,
+                        name: article.category.name,
+                        item: absolute(`/kategorie/${article.category.slug}`),
+                      },
+                    ]
+                  : []),
+                { "@type": "ListItem", position: article.category ? 3 : 2, name: article.title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
       <h1>{article.title}</h1>
 
       <div className="page-tabs">

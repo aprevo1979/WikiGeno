@@ -9,6 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE.url),
     title: { default: `${settings.siteName} – ${settings.tagline}`, template: `%s – ${settings.siteName}` },
     description: SITE.description,
+    // Grundangaben für Seiten ohne eigene Vorschau-Angaben (siehe lib/seo.ts).
+    openGraph: { siteName: settings.siteName, locale: "de_DE", type: "website" },
+    twitter: { card: "summary_large_image" },
   };
 }
 

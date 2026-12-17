@@ -20,7 +20,8 @@ type Params = Promise<{ ok?: string; fehler?: string; status?: string }>;
 
 export default async function ArticleListPage({ searchParams }: { searchParams: Params }) {
   const params = await searchParams;
-  const filter = params.status === "draft" || params.status === "published" ? params.status : "";
+  // Ohne Angabe in der Adresse entscheidet die Seite selbst (siehe unten).
+  const requested = params.status === "all" || params.status === "draft" || params.status === "published" ? params.status : "";
   const { supabase, profile } = await requireEditor();
   const { data, error } = await supabase
     .from("articles")
@@ -29,14 +30,17 @@ export default async function ArticleListPage({ searchParams }: { searchParams: 
   const articles = (data ?? []) as unknown as Row[];
 
   const drafts = articles.filter((a) => a.status !== "published").length;
+  // Beim Aufrufen zeigt die Liste die Entwürfe, denn sie warten auf die Redaktion.
+  // Gibt es keine (mehr), zeigt sie alle Artikel statt einer leeren Ansicht.
+  const filter = drafts === 0 && requested !== "published" ? "all" : requested || "draft";
   const filters = [
-    { key: "", label: "Alle", count: articles.length },
+    { key: "all", label: "Alle", count: articles.length },
     { key: "draft", label: "Entwürfe", count: drafts },
     { key: "published", label: "Veröffentlicht", count: articles.length - drafts },
   ];
 
   const rows: ArticleRow[] = articles
-    .filter((a) => !filter || (filter === "published") === (a.status === "published"))
+    .filter((a) => filter === "all" || (filter === "published") === (a.status === "published"))
     .map((a) => ({
       id: a.id,
       title: a.title,
@@ -59,14 +63,14 @@ export default async function ArticleListPage({ searchParams }: { searchParams: 
         {filters.map((f) => (
           <Link
             key={f.key}
-            href={f.key ? `/content/artikel?status=${f.key}` : "/content/artikel"}
+            href={`/content/artikel?status=${f.key}`}
             aria-current={f.key === filter ? "page" : undefined}
           >
             {f.label} ({f.count})
           </Link>
         ))}
       </nav>
-      <ArticleTable rows={rows} filter={filter} canDelete={profile.role === "admin"} />
+      <ArticleTable rows={rows} filter={requested} canDelete={profile.role === "admin"} />
     </>
   );
 }

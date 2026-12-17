@@ -254,7 +254,7 @@ export async function bulkSetStatus(form: FormData) {
   const filter = field(form, "filter");
   const back = (kind: "ok" | "fehler", message: string): never =>
     redirect(
-      `/content/artikel?${filter === "draft" || filter === "published" ? `status=${filter}&` : ""}${kind}=${encodeURIComponent(message)}`,
+      `/content/artikel?${filter === "all" || filter === "draft" || filter === "published" ? `status=${filter}&` : ""}${kind}=${encodeURIComponent(message)}`,
     );
 
   const status = field(form, "intent") === "draft" ? "draft" : "published";
@@ -288,7 +288,7 @@ export async function bulkDelete(form: FormData) {
   const filter = field(form, "filter");
   const back = (kind: "ok" | "fehler", message: string): never =>
     redirect(
-      `/content/artikel?${filter === "draft" || filter === "published" ? `status=${filter}&` : ""}${kind}=${encodeURIComponent(message)}`,
+      `/content/artikel?${filter === "all" || filter === "draft" || filter === "published" ? `status=${filter}&` : ""}${kind}=${encodeURIComponent(message)}`,
     );
 
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
